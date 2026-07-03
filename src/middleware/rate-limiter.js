@@ -15,7 +15,7 @@ class EnhancedRateLimiter {
         this.suspiciousIPs = new Set();
         this.whitelistedIPs = new Set();
         this.logger = logger;
-        
+
         // Initialize rate limiting configurations
         this.configs = this.initializeConfigs();
     }
@@ -36,7 +36,7 @@ class EnhancedRateLimiter {
                     retryAfter: '15 minutes'
                 }
             },
-            
+
             // Strict rate limiting for resource-intensive endpoints
             strict: {
                 windowMs: 5 * 60 * 1000, // 5 minutes
@@ -48,7 +48,7 @@ class EnhancedRateLimiter {
                     retryAfter: '5 minutes'
                 }
             },
-            
+
             // Burst protection
             burst: {
                 windowMs: 60 * 1000, // 1 minute
@@ -60,7 +60,7 @@ class EnhancedRateLimiter {
                     retryAfter: '1 minute'
                 }
             },
-            
+
             // Batch processing rate limiting
             batch: {
                 windowMs: 10 * 60 * 1000, // 10 minutes
@@ -72,15 +72,21 @@ class EnhancedRateLimiter {
                     retryAfter: '10 minutes'
                 }
             },
-            
+
             // IP-based progressive slowdown
             slowdown: {
                 windowMs: 15 * 60 * 1000, // 15 minutes
                 delayAfter: 50, // allow 50 requests per windowMs without delay
-                delayMs: 100, // add 100ms delay per request after delayAfter
+                delayMs: (used, req) => {
+                    const delayAfter = req.slowDown.limit;
+                    return (used - delayAfter) * 100; // 100ms per request
+                },
                 maxDelayMs: 5000, // maximum delay of 5 seconds
                 skipFailedRequests: true,
-                skipSuccessfulRequests: false
+                skipSuccessfulRequests: false,
+                validate: {
+                    delayMs: false // Disable delayMs validation warning
+                }
             }
         };
     }
@@ -90,46 +96,46 @@ class EnhancedRateLimiter {
      */
     createIntelligentLimiter(type = 'api') {
         const config = this.configs[type];
-        
+
         return rateLimit({
             ...config,
-            
+
             // Custom key generator with IP and user agent consideration
-            keyGenerator: (req) => {
+            keyGenerator: req => {
                 const ip = this.getClientIP(req);
                 const userAgent = req.get('User-Agent') || 'unknown';
                 const userAgentHash = this.hashString(userAgent).substring(0, 8);
-                
+
                 return `${ip}_${userAgentHash}`;
             },
-            
+
             // Custom skip function for whitelisted IPs and legitimate requests
-            skip: (req) => {
+            skip: req => {
                 const ip = this.getClientIP(req);
-                
+
                 // Skip rate limiting for whitelisted IPs
                 if (this.whitelistedIPs.has(ip)) {
                     return true;
                 }
-                
+
                 // Skip for health check requests
                 if (req.path === '/api/health') {
                     return true;
                 }
-                
+
                 // Skip for requests with valid authorization
                 if (this.isAuthorizedRequest(req)) {
                     return true;
                 }
-                
+
                 return false;
             },
-            
+
             // Enhanced request handler with logging
             handler: (req, res) => {
                 const ip = this.getClientIP(req);
                 const userAgent = req.get('User-Agent');
-                
+
                 // Log rate limit violation
                 this.logger.warn('Rate limit exceeded', {
                     ip,
@@ -138,10 +144,10 @@ class EnhancedRateLimiter {
                     method: req.method,
                     type
                 });
-                
+
                 // Track suspicious activity
                 this.trackSuspiciousActivity(ip, req);
-                
+
                 // Send structured error response
                 const error = new HeadlessXError(
                     `Rate limit exceeded: ${config.message.error}`,
@@ -154,23 +160,12 @@ class EnhancedRateLimiter {
                         type
                     }
                 );
-                
+
                 res.status(429).json({
                     error: error.message,
                     code: error.code,
                     category: error.category,
                     retryAfter: config.message.retryAfter,
-                    timestamp: new Date().toISOString()
-                });
-            },
-            
-            // On limit reached callback for monitoring
-            onLimitReached: (req) => {
-                const ip = this.getClientIP(req);
-                this.logger.info('Rate limit threshold reached', {
-                    ip,
-                    path: req.path,
-                    type,
                     timestamp: new Date().toISOString()
                 });
             }
@@ -183,24 +178,15 @@ class EnhancedRateLimiter {
     createProgressiveSlowdown() {
         return slowDown({
             ...this.configs.slowdown,
-            
-            keyGenerator: (req) => {
+
+            keyGenerator: req => {
                 const ip = this.getClientIP(req);
                 return ip;
             },
-            
-            skip: (req) => {
+
+            skip: req => {
                 const ip = this.getClientIP(req);
                 return this.whitelistedIPs.has(ip) || this.isAuthorizedRequest(req);
-            },
-            
-            onLimitReached: (req) => {
-                const ip = this.getClientIP(req);
-                this.logger.info('Progressive slowdown activated', {
-                    ip,
-                    path: req.path,
-                    timestamp: new Date().toISOString()
-                });
             }
         });
     }
@@ -212,10 +198,10 @@ class EnhancedRateLimiter {
         return (req, res, next) => {
             const ip = this.getClientIP(req);
             const requestPattern = this.analyzeRequestPattern(req, ip);
-            
+
             // Apply different limits based on pattern analysis
             let limiterType = 'api';
-            
+
             if (requestPattern.isSuspicious) {
                 limiterType = 'strict';
                 this.trackSuspiciousActivity(ip, req);
@@ -224,7 +210,7 @@ class EnhancedRateLimiter {
             } else if (requestPattern.isBurstTraffic) {
                 limiterType = 'burst';
             }
-            
+
             // Apply the appropriate limiter
             const limiter = this.createIntelligentLimiter(limiterType);
             limiter(req, res, next);
@@ -239,18 +225,18 @@ class EnhancedRateLimiter {
         const userAgent = req.get('User-Agent') || '';
         const path = req.path;
         const method = req.method;
-        
+
         // Get or create request history for this IP
         if (!this.requestHistory.has(ip)) {
             this.requestHistory.set(ip, []);
         }
-        
+
         const history = this.requestHistory.get(ip);
-        
+
         // Clean old entries (older than 1 hour)
-        const oneHourAgo = now - (60 * 60 * 1000);
+        const oneHourAgo = now - 60 * 60 * 1000;
         const recentHistory = history.filter(entry => entry.timestamp > oneHourAgo);
-        
+
         // Add current request
         recentHistory.push({
             timestamp: now,
@@ -258,10 +244,10 @@ class EnhancedRateLimiter {
             method,
             userAgent
         });
-        
+
         // Update history
         this.requestHistory.set(ip, recentHistory);
-        
+
         // Analyze patterns
         const analysis = {
             isSuspicious: this.detectSuspiciousPattern(recentHistory, userAgent),
@@ -271,7 +257,7 @@ class EnhancedRateLimiter {
             pathDiversity: this.calculatePathDiversity(recentHistory),
             userAgentConsistency: this.checkUserAgentConsistency(recentHistory)
         };
-        
+
         return analysis;
     }
 
@@ -281,32 +267,38 @@ class EnhancedRateLimiter {
     detectSuspiciousPattern(history, userAgent) {
         // Check for bot-like user agents
         const botPatterns = [
-            'bot', 'crawler', 'spider', 'scraper',
-            'python', 'curl', 'wget', 'postman',
-            'automation', 'selenium', 'headless'
+            'bot',
+            'crawler',
+            'spider',
+            'scraper',
+            'python',
+            'curl',
+            'wget',
+            'postman',
+            'automation',
+            'selenium',
+            'headless'
         ];
-        
-        const isBotUA = botPatterns.some(pattern => 
-            userAgent.toLowerCase().includes(pattern)
-        );
-        
+
+        const isBotUA = botPatterns.some(pattern => userAgent.toLowerCase().includes(pattern));
+
         // Check for rapid sequential requests
         const recentRequests = history.slice(-10);
         if (recentRequests.length >= 10) {
             const timeSpan = recentRequests[recentRequests.length - 1].timestamp - recentRequests[0].timestamp;
             const isRapidFire = timeSpan < 30000; // 10 requests in 30 seconds
-            
+
             if (isRapidFire) return true;
         }
-        
+
         // Check for identical path patterns
         const pathCounts = {};
         history.forEach(entry => {
             pathCounts[entry.path] = (pathCounts[entry.path] || 0) + 1;
         });
-        
+
         const hasRepeatedPaths = Object.values(pathCounts).some(count => count > 20);
-        
+
         return isBotUA || hasRepeatedPaths;
     }
 
@@ -315,10 +307,10 @@ class EnhancedRateLimiter {
      */
     detectBurstTraffic(history) {
         if (history.length < 5) return false;
-        
-        const lastMinute = Date.now() - (60 * 1000);
+
+        const lastMinute = Date.now() - 60 * 1000;
         const recentRequests = history.filter(entry => entry.timestamp > lastMinute);
-        
+
         return recentRequests.length > 15; // More than 15 requests per minute
     }
 
@@ -327,7 +319,7 @@ class EnhancedRateLimiter {
      */
     calculateRequestFrequency(history) {
         if (history.length < 2) return 0;
-        
+
         const timeSpan = history[history.length - 1].timestamp - history[0].timestamp;
         return history.length / (timeSpan / 1000); // requests per second
     }
@@ -353,7 +345,7 @@ class EnhancedRateLimiter {
      */
     trackSuspiciousActivity(ip, req) {
         this.suspiciousIPs.add(ip);
-        
+
         this.logger.warn('Suspicious activity detected', {
             ip,
             userAgent: req.get('User-Agent'),
@@ -361,24 +353,29 @@ class EnhancedRateLimiter {
             method: req.method,
             timestamp: new Date().toISOString()
         });
-        
+
         // Auto-cleanup suspicious IPs after 1 hour
-        setTimeout(() => {
-            this.suspiciousIPs.delete(ip);
-        }, 60 * 60 * 1000);
+        setTimeout(
+            () => {
+                this.suspiciousIPs.delete(ip);
+            },
+            60 * 60 * 1000
+        );
     }
 
     /**
      * Get client IP address with proxy support
      */
     getClientIP(req) {
-        return req.ip ||
-               req.connection.remoteAddress ||
-               req.socket.remoteAddress ||
-               (req.connection.socket && req.connection.socket.remoteAddress) ||
-               req.headers['x-forwarded-for']?.split(',')[0] ||
-               req.headers['x-real-ip'] ||
-               'unknown';
+        return (
+            req.ip ||
+            req.connection.remoteAddress ||
+            req.socket.remoteAddress ||
+            (req.connection.socket && req.connection.socket.remoteAddress) ||
+            req.headers['x-forwarded-for']?.split(',')[0] ||
+            req.headers['x-real-ip'] ||
+            'unknown'
+        );
     }
 
     /**
@@ -395,14 +392,10 @@ class EnhancedRateLimiter {
     validateAuthToken(token) {
         // Remove 'Bearer ' prefix if present
         const cleanToken = token.replace(/^Bearer\s+/, '');
-        
+
         // Check against configured auth tokens
-        const validTokens = [
-            process.env.AUTH_TOKEN,
-            process.env.API_KEY,
-            process.env.ACCESS_TOKEN
-        ].filter(Boolean);
-        
+        const validTokens = [process.env.AUTH_TOKEN, process.env.API_KEY, process.env.ACCESS_TOKEN].filter(Boolean);
+
         return validTokens.includes(cleanToken);
     }
 
@@ -447,18 +440,18 @@ class EnhancedRateLimiter {
      */
     cleanupHistory() {
         const now = Date.now();
-        const oneHourAgo = now - (60 * 60 * 1000);
-        
+        const oneHourAgo = now - 60 * 60 * 1000;
+
         for (const [ip, history] of this.requestHistory.entries()) {
             const recentHistory = history.filter(entry => entry.timestamp > oneHourAgo);
-            
+
             if (recentHistory.length === 0) {
                 this.requestHistory.delete(ip);
             } else {
                 this.requestHistory.set(ip, recentHistory);
             }
         }
-        
+
         this.logger.debug('Request history cleanup completed');
     }
 
@@ -466,9 +459,12 @@ class EnhancedRateLimiter {
      * Start periodic cleanup
      */
     startCleanupSchedule() {
-        setInterval(() => {
-            this.cleanupHistory();
-        }, 15 * 60 * 1000); // Clean every 15 minutes
+        setInterval(
+            () => {
+                this.cleanupHistory();
+            },
+            15 * 60 * 1000
+        ); // Clean every 15 minutes
     }
 }
 
@@ -481,7 +477,7 @@ rateLimiter.startCleanupSchedule();
 module.exports = {
     EnhancedRateLimiter,
     rateLimiter,
-    
+
     // Middleware exports
     apiLimiter: rateLimiter.createIntelligentLimiter('api'),
     strictLimiter: rateLimiter.createIntelligentLimiter('strict'),

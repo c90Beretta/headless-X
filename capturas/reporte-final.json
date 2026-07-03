@@ -1,0 +1,363 @@
+{
+  "fecha": "2025-12-27T07:42:56.070Z",
+  "urlBase": "https://congresoson.gob.mx",
+  "totalUrls": 71,
+  "capturasExitosas": 70,
+  "detalles": [
+    {
+      "url": "https://congresoson.gob.mx",
+      "archivo": "captura-0000-https---congresoson-gob-mx.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/_astro/index.CxvevUXs.css",
+      "archivo": "captura-0001-https---congresoson-gob-mx--astro-index-CxvevUXs-css.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/_astro/index.DoIfh3sJ.css",
+      "archivo": "captura-0002-https---congresoson-gob-mx--astro-index-DoIfh3sJ-css.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/",
+      "archivo": "captura-0003-https---congresoson-gob-mx-.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputados",
+      "archivo": "captura-0004-https---congresoson-gob-mx-diputados.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/historia-del-congreso",
+      "archivo": "captura-0005-https---congresoson-gob-mx-historia-del-congreso.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/funciones-congreso",
+      "archivo": "captura-0006-https---congresoson-gob-mx-funciones-congreso.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/comisiones",
+      "archivo": "captura-0007-https---congresoson-gob-mx-comisiones.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/mesa-directiva",
+      "archivo": "captura-0008-https---congresoson-gob-mx-mesa-directiva.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/grupo-parlamentario",
+      "archivo": "captura-0009-https---congresoson-gob-mx-grupo-parlamentario.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/iniciativas",
+      "archivo": "captura-0010-https---congresoson-gob-mx-iniciativas.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado-infantil",
+      "archivo": "captura-0011-https---congresoson-gob-mx-diputado-infantil.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/organigrama",
+      "archivo": "captura-0012-https---congresoson-gob-mx-organigrama.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/gestion-institucional",
+      "archivo": "captura-0013-https---congresoson-gob-mx-gestion-institucional.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/directorio",
+      "archivo": "captura-0014-https---congresoson-gob-mx-directorio.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/buzon-de-quejas",
+      "archivo": "captura-0015-https---congresoson-gob-mx-buzon-de-quejas.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticias",
+      "archivo": "captura-0016-https---congresoson-gob-mx-noticias.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/sitios-de-interes",
+      "archivo": "captura-0017-https---congresoson-gob-mx-sitios-de-interes.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/codigo-de-etica",
+      "archivo": "captura-0018-https---congresoson-gob-mx-codigo-de-etica.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/codigo-de-conducta",
+      "archivo": "captura-0019-https---congresoson-gob-mx-codigo-de-conducta.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/transparencia-articulo",
+      "archivo": "captura-0020-https---congresoson-gob-mx-transparencia-articulo.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/transparencia-solicitud",
+      "archivo": "captura-0021-https---congresoson-gob-mx-transparencia-solicitud.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/informes-varios",
+      "archivo": "captura-0022-https---congresoson-gob-mx-informes-varios.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/ley-de-austeridad",
+      "archivo": "captura-0023-https---congresoson-gob-mx-ley-de-austeridad.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/ciclo-presupuestario",
+      "archivo": "captura-0024-https---congresoson-gob-mx-ciclo-presupuestario.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/leyes",
+      "archivo": "captura-0025-https---congresoson-gob-mx-leyes.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/transmision-en-vivo",
+      "archivo": "captura-0026-https---congresoson-gob-mx-transmision-en-vivo.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/gacetas",
+      "archivo": "captura-0027-https---congresoson-gob-mx-gacetas.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/atencion-ciudadana",
+      "archivo": "captura-0028-https---congresoson-gob-mx-atencion-ciudadana.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/biblioteca",
+      "archivo": "captura-0029-https---congresoson-gob-mx-biblioteca.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/coordinacion-de-archivos",
+      "archivo": "captura-0030-https---congresoson-gob-mx-coordinacion-de-archivos.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=e3ea7d53-0c5c-43d0-b7f1-6633992eb76c",
+      "archivo": "captura-0031-https---congresoson-gob-mx-noticia-id-e3ea7d53-0c5c-43d0-b7f1-6633992eb76c.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/#noticia6",
+      "archivo": "captura-0032-https---congresoson-gob-mx--noticia6.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/#noticia1",
+      "archivo": "captura-0033-https---congresoson-gob-mx--noticia1.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=4172efec-b2f1-4069-b58c-09c0d62eb664",
+      "archivo": "captura-0034-https---congresoson-gob-mx-noticia-id-4172efec-b2f1-4069-b58c-09c0d62eb664.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/#noticia0",
+      "archivo": "captura-0035-https---congresoson-gob-mx--noticia0.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/#noticia2",
+      "archivo": "captura-0036-https---congresoson-gob-mx--noticia2.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=85a0838f-2132-494c-8d7d-6744a6ffad49",
+      "archivo": "captura-0037-https---congresoson-gob-mx-noticia-id-85a0838f-2132-494c-8d7d-6744a6ffad49.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/#noticia3",
+      "archivo": "captura-0038-https---congresoson-gob-mx--noticia3.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=9d8e82b0-b3fb-4189-bfee-581d1eee3072",
+      "archivo": "captura-0039-https---congresoson-gob-mx-noticia-id-9d8e82b0-b3fb-4189-bfee-581d1eee3072.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=6142aabd-13c0-4cfe-a089-3852bf61d970",
+      "archivo": "captura-0040-https---congresoson-gob-mx-noticia-id-6142aabd-13c0-4cfe-a089-3852bf61d970.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=86eb78f7-b9c3-4640-b9e1-ba4132608e66",
+      "archivo": "captura-0041-https---congresoson-gob-mx-noticia-id-86eb78f7-b9c3-4640-b9e1-ba4132608e66.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/noticia?id=82ce6219-6985-4af8-b40a-f1543db26860",
+      "archivo": "captura-0042-https---congresoson-gob-mx-noticia-id-82ce6219-6985-4af8-b40a-f1543db26860.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado-infantil/",
+      "archivo": "captura-0043-https---congresoson-gob-mx-diputado-infantil-.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Foro-de-la-Juventud",
+      "archivo": "captura-0044-https---congresoson-gob-mx-publicaciones--p-Foro-de-la-Juventud.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Foro-Socializacion-Iniciativa-Coordinacion-Fiscal",
+      "archivo": "captura-0045-https---congresoson-gob-mx-publicaciones--p-Foro-Socializacion-Iniciativa-Coordinacion-Fiscal.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=FORO-POLITICOS-ELECTORALES-PERSONAS-DISCAPACIDAD",
+      "archivo": "captura-0046-https---congresoson-gob-mx-publicaciones--p-FORO-POLITICOS-ELECTORALES-PERSONAS-DISCAPACIDAD.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Foro-Parlamento-Mas-Presupuesto-Mas-Oportunidades",
+      "archivo": "captura-0047-https---congresoson-gob-mx-publicaciones--p-Foro-Parlamento-Mas-Presupuesto-Mas-Oportunidades.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=%20PA-Inclusi%C3%B3n-Personas-con-Discapacidad-2025",
+      "archivo": "captura-0048-https---congresoson-gob-mx-publicaciones--p--20PA-Inclusi-C3-B3n-Personas-con-Discapacidad-2025.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=MS-REFORMA-ART-535-CODIGO-DE-FAMILIA",
+      "archivo": "captura-0049-https---congresoson-gob-mx-publicaciones--p-MS-REFORMA-ART-535-CODIGO-DE-FAMILIA.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Foro-Consulta-en-Materia-de-Alimentacion",
+      "archivo": "captura-0050-https---congresoson-gob-mx-publicaciones--p-Foro-Consulta-en-Materia-de-Alimentacion.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Presea-del-Poder%C3%ADo-de-las-Mujeres-Sonorenses",
+      "archivo": "captura-0051-https---congresoson-gob-mx-publicaciones--p-Presea-del-Poder-C3-ADo-de-las-Mujeres-Sonorenses.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/publicaciones/?p=Foro-Un-Hogar-Que-Espera-030925",
+      "archivo": "captura-0052-https---congresoson-gob-mx-publicaciones--p-Foro-Un-Hogar-Que-Espera-030925.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/publico/descarga?id=42722",
+      "archivo": "captura-0053-https---gestion-api-congresoson-gob-mx-publico-descarga-id-42722.png",
+      "exito": false
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado/?id=5dd1d476-6b27-41e5-859b-dbb5cd8a4df9",
+      "archivo": "captura-0054-https---congresoson-gob-mx-diputado--id-5dd1d476-6b27-41e5-859b-dbb5cd8a4df9.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado/?id=a7e4367d-9eb2-4b4b-b824-7390075a482f",
+      "archivo": "captura-0055-https---congresoson-gob-mx-diputado--id-a7e4367d-9eb2-4b4b-b824-7390075a482f.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado/?id=ed1b2a68-3243-4af0-a777-ad3ebe679c02",
+      "archivo": "captura-0056-https---congresoson-gob-mx-diputado--id-ed1b2a68-3243-4af0-a777-ad3ebe679c02.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado/?id=48028438-762e-4b26-ad3e-1227e82358d3",
+      "archivo": "captura-0057-https---congresoson-gob-mx-diputado--id-48028438-762e-4b26-ad3e-1227e82358d3.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/diputado/?id=428fa6d0-d905-48ea-994a-c1a365d83a04",
+      "archivo": "captura-0058-https---congresoson-gob-mx-diputado--id-428fa6d0-d905-48ea-994a-c1a365d83a04.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/micrositios",
+      "archivo": "captura-0059-https---congresoson-gob-mx-micrositios.png",
+      "exito": true
+    },
+    {
+      "url": "https://congresoson.gob.mx/asuntos-turnados",
+      "archivo": "captura-0060-https---congresoson-gob-mx-asuntos-turnados.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/11/ChZPJvzPBBbdPsCw3vF5X3KoeVj7w7S.jpeg",
+      "archivo": "captura-0061-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-11-ChZPJvzPBBbdPsCw3vF5X3KoeVj7w7S-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/11/KtZ0AeeUw6vkNWG43vOSNqHMKESG7n.jpeg",
+      "archivo": "captura-0062-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-11-KtZ0AeeUw6vkNWG43vOSNqHMKESG7n-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/11/OaUOB2WtKdqqCzA8PxFcpq_twU5N0W_i.jpeg",
+      "archivo": "captura-0063-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-11-OaUOB2WtKdqqCzA8PxFcpq-twU5N0W-i-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/11/iftgCV0TKciiXMnG1PWF3ZI9frGlrSly.jpeg",
+      "archivo": "captura-0064-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-11-iftgCV0TKciiXMnG1PWF3ZI9frGlrSly-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/11/F1AnYhhQG_1Un7PUHBwZ1bimgqWNEmj8.jpeg",
+      "archivo": "captura-0065-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-11-F1AnYhhQG-1Un7PUHBwZ1bimgqWNEmj8-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/10/eWzOEJTlT6eG4JIpr09M7ErOG3YNk2vE.jpeg",
+      "archivo": "captura-0066-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-10-eWzOEJTlT6eG4JIpr09M7ErOG3YNk2vE-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/10/VtOhGBUJdIbdufgg6Kvy4qYeD_sDb7P.jpeg",
+      "archivo": "captura-0067-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-10-VtOhGBUJdIbdufgg6Kvy4qYeD-sDb7P-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/10/IrSb1QIa_NV7mz4Xbvy7hvCz2zOKMfV2.jpeg",
+      "archivo": "captura-0068-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-10-IrSb1QIa-NV7mz4Xbvy7hvCz2zOKMfV2-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/10/QQHxbQfXrAhJRx_SbQ23OFKhRECBODmp.jpeg",
+      "archivo": "captura-0069-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-10-QQHxbQfXrAhJRx-SbQ23OFKhRECBODmp-jpeg.png",
+      "exito": true
+    },
+    {
+      "url": "https://gestion.api.congresoson.gob.mx/assets/archivos/2025/09/daRBdiVRCYrA8tiyuoKlCoMhRu24Heja.jpeg",
+      "archivo": "captura-0070-https---gestion-api-congresoson-gob-mx-assets-archivos-2025-09-daRBdiVRCYrA8tiyuoKlCoMhRu24Heja-jpeg.png",
+      "exito": true
+    }
+  ]
+}
